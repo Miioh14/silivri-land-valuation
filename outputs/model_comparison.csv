@@ -1,0 +1,7 @@
+model,R2,RMSE_TL_m2,R2_log,data
+RF,0.731,5173.0,0.838,all 300
+XGBoost,0.722,5267.0,0.824,all 300
+LightGBM,0.702,5450.0,0.827,all 300
+RF,0.758,5858.0,0.853,user-provided only
+XGBoost,0.778,5615.0,0.862,user-provided only
+LightGBM,0.791,5448.0,0.875,user-provided only
