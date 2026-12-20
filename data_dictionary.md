@@ -18,3 +18,4 @@ Target: `unit_tl_m2 = fiyat_tl / m2` (TL per m²). Model is fitted on log(unit_t
 Planned (scripts provided, run by the team): NDVI, NDBI, MNDWI, VIIRS, elevation, slope, land cover, built-up (`scripts/gee_features.js`, Sentinel-2 SR Harmonized 10–20 m, SRTM 30 m, VIIRS 463 m, ESA WorldCover 10 m, GHSL 100 m) and OSM distances to schools, hospitals, parks, main roads, transport, coast (`scripts/osm_features.py`).
 Raw listing records, İlan No and URLs are **not** included in this repository.
 Reviewed by Abdallah Ghaith
+Reviewed by Mubarak Arafat Mubarak Mutahar
