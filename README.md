@@ -3,7 +3,7 @@
 **Course:** CME434 Geographic Information Systems, Karabük University
 **Students:** [NAME – STUDENT NO], [NAME – STUDENT NO]   <!-- TODO -->
 **Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
-**Hosted app:** [TODO link]   **DOI:** [![DOI](https://zenodo.org/badge/DOI/TODO.svg)](https://doi.org/TODO)
+**Hosted app:** [[TODO link](https://silivri-land-valuation.streamlit.app/)]   **DOI:** [![DOI](https://zenodo.org/badge/DOI/TODO.svg)](https://doi.org/TODO)
 
 > Guidance only – not an official appraisal.
 
