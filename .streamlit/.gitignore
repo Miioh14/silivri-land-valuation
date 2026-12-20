@@ -1,0 +1,10 @@
+private/
+*_private.csv
+regression_dataset_full.csv
+listings_*.csv
+listings_*.xlsx
+listings_*.ods
+excluded_listings.csv
+appendix_A_*.csv
+__pycache__/
+*.pyc
