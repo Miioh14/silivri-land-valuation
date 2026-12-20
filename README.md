@@ -1,11 +1,12 @@
-# A GIS and ML-Based Land Parcel Valuation System for Decision Support (Silivri, İstanbul)
-
 **Course:** CME434 Geographic Information Systems, Karabük University
-**Students:** [NAME – STUDENT NO], [NAME – STUDENT NO]   <!-- TODO -->
-**Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
-**Hosted app:** [[TODO link](https://silivri-land-valuation.streamlit.app/)]   **DOI:** [![DOI](https://zenodo.org/badge/DOI/TODO.svg)](https://doi.org/TODO)
 
-> Guidance only – not an official appraisal.
+**Students:** Mohammad Shhada (2110213634), Mubarak Arafat Mubarak Mutahar (2210213628), Abdallah Ghaith (2210213523)
+
+**Supervisor:** Dr. Öğr. Üyesi Sohaib K. M. Abujayyab
+**Hosted app:** [silivri-land-valuation.streamlit.app](https://silivri-land-valuation.streamlit.app/)
+
+**DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25439423.svg)](https://doi.org/10.5281/zenodo.25439423)
+
 
 ## Contents
 - `app/` – standalone Streamlit decision-support app (`streamlit run app/app.py`); no GEE or Google API calls at runtime.
