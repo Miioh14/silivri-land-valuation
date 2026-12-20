@@ -1,0 +1,15 @@
+{
+  "title": "A GIS and ML-Based Land Parcel Valuation System for Decision Support (Silivri, Istanbul)",
+  "upload_type": "software",
+  "description": "CME434 Geographic Information Systems, Karabuk University. Land valuation for Silivri with spatial block cross-validation, SHAP, Moran's I and LISA, a 30 m price-index surface and a Streamlit decision-support app. Supervisor: Dr. Ogr. Uyesi Sohaib K. M. Abujayyab. Guidance only, not an official appraisal. Raw listing data are not included.",
+  "creators": [
+    {"name": "Shhada, Mohammad"},
+    {"name": "Mutahar, Mubarak Arafat Mubarak"},
+    {"name": "Ghaith, Abdallah"}
+  ],
+  "contributors": [
+    {"name": "Abujayyab, Sohaib K. M.", "type": "Supervisor"}
+  ],
+  "keywords": ["GIS", "land valuation", "machine learning", "spatial regression", "Silivri"],
+  "license": "cc-by-4.0"
+}
