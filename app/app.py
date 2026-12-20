@@ -42,10 +42,19 @@ def footer():
 def load_state():
     hist = json.load(open(HERE / "model_history.json"))
     data = pd.read_csv(HERE / "train_current.csv")
+    if core.OSM_AVAILABLE and not set(core.OSM_FEATS) <= set(data.columns):
+        data = core.add_features(data)            # OSM columns for a training table saved before the OSM layers existed
     try:
         model = joblib.load(HERE / "model.joblib")
-    except Exception:           # saved with another scikit-learn version -> rebuild from the training data
-        model = core.train(data); joblib.dump(model, HERE / "model.joblib")
+        ok = list(getattr(model, "feature_names_in_", [])) == core.FEATS
+    except Exception:           # saved with another library version
+        model, ok = None, False
+    if not ok:                  # model trained on another feature set (e.g. 23 features, OSM layers added later) -> rebuild
+        cv = core.spatial_cv(data); model = core.train(data)
+        hist = hist + [dict(version=f"v{len(hist)+1}", trained=dt.datetime.now().isoformat(timespec="seconds"), n=cv["n"],
+                            R2=round(cv["R2"], 3), RMSE=round(cv["RMSE"]), algo=core.ALGO)]
+        try: joblib.dump(model, HERE / "model.joblib"); json.dump(hist, open(HERE / "model_history.json", "w"), indent=1); data.to_csv(HERE / "train_current.csv", index=False)
+        except OSError: pass
     return model, hist, data
 if "model" not in st.session_state:
     m, h, d = load_state(); st.session_state.update(model=m, hist=h, data=d)
@@ -71,9 +80,10 @@ def latlon(key, la=41.10, lo=28.25):
     return (c[0].number_input("Latitude", 41.0, 41.7, la, 0.001, format="%.5f", key=key+"la"),
             c[1].number_input("Longitude", 27.8, 28.6, lo, 0.001, format="%.5f", key=key+"lo"))
 
-def predict_one(lat, lon, m2, imar, kaks, gab, hs=False, dist_shift=0.0):
+def predict_one(lat, lon, m2, imar, kaks, gab, hs=False, dist_shift=0.0, transport_m=None):
     f = core.row_features(lat, lon, m2, imar, kaks, gab, int(hs))
     f["dist_centre_km"] = (f.dist_centre_km + dist_shift).clip(lower=0)
+    if transport_m is not None and "dist_transport_m" in f: f["dist_transport_m"] = transport_m   # what-if: a new stop at this distance
     return float(core.predict(model, f)[0])
 
 COL = {"Low": "#2c7bb6", "Medium": "#e0a100", "High": "#d7191c"}
@@ -125,7 +135,11 @@ elif page == PAGES[3]:
     k2 = c[0].number_input("New Kaks", 0.0, 3.0, min(kaks + 0.25, 3.0), 0.05)
     g2 = c[1].number_input("New Gabari m", 0.0, 40.0, gab, 0.5)
     shift = c[2].slider("New metro / park: km closer to centre", 0.0, 10.0, 0.0, 0.5)
-    base = predict_one(lat, lon, m2, imar, kaks, gab, hs); sc = predict_one(lat, lon, m2, imar, k2, g2, hs, dist_shift=-shift)
+    tm = None
+    if core.OSM_AVAILABLE:
+        cur = float(core.row_features(lat, lon, m2, imar, kaks, gab)["dist_transport_m"].iloc[0])
+        tm = st.slider(f"New transport stop: distance to nearest stop (m) - now {cur:,.0f} m", 0, int(max(cur, 100)), int(cur), 50)
+    base = predict_one(lat, lon, m2, imar, kaks, gab, hs); sc = predict_one(lat, lon, m2, imar, k2, g2, hs, dist_shift=-shift, transport_m=tm)
     c = st.columns(3); c[0].metric("Baseline", f"{base:,.0f} TL/m²"); c[1].metric("Scenario", f"{sc:,.0f} TL/m²", f"{(sc/base-1)*100:+.1f} %"); c[2].metric("Total change", f"{(sc-base)*m2:+,.0f} TL")
     footer()
 
@@ -163,7 +177,7 @@ else:
                     base = pd.read_csv(HERE / "train_current.csv"); new = core.add_features(clean)
                     allx = pd.concat([base, new], ignore_index=True)[base.columns.union(new.columns)]
                     before = hist[-1]; cv = core.spatial_cv(allx); m2_ = core.train(allx)
-                    meta = dict(version=f"v{len(hist)+1}", trained=dt.datetime.now().isoformat(timespec="seconds"), n=cv["n"], R2=round(cv["R2"], 3), RMSE=round(cv["RMSE"]), algo="RandomForest")
+                    meta = dict(version=f"v{len(hist)+1}", trained=dt.datetime.now().isoformat(timespec="seconds"), n=cv["n"], R2=round(cv["R2"], 3), RMSE=round(cv["RMSE"]), algo=core.ALGO)
                     joblib.dump(m2_, HERE / "model.joblib"); hist.append(meta); json.dump(hist, open(HERE / "model_history.json", "w"), indent=1); allx.to_csv(HERE / "train_current.csv", index=False)
                     st.session_state.update(model=m2_, hist=hist, data=allx); load_state.clear()
                     st.table(pd.DataFrame([before, meta])[["version", "trained", "n", "R2", "RMSE"]].assign(stage=["before", "after"]).set_index("stage"))

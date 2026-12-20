@@ -1,4 +1,4 @@
 model,R2,RMSE_TL_m2,R2_log,params
-RF,0.731,5173.0,0.838,"{""n_estimators"": 200, ""min_samples_leaf"": 1, ""max_features"": 0.8, ""max_depth"": ""None""}"
-XGBoost,0.722,5267.0,0.824,"{""subsample"": 1.0, ""n_estimators"": 300, ""max_depth"": 4, ""learning_rate"": 0.03, ""colsample_bytree"": 0.9}"
-LightGBM,0.702,5450.0,0.827,"{""subsample_freq"": 1, ""subsample"": 0.7, ""num_leaves"": 16, ""n_estimators"": 150, ""learning_rate"": 0.03, ""colsample_bytree"": 0.9}"
+RF,0.704,5435.0,0.808,"{""n_estimators"": 200, ""min_samples_leaf"": 2, ""max_features"": 0.5, ""max_depth"": ""None""}"
+XGBoost,0.717,5308.0,0.809,"{""subsample"": 0.7, ""n_estimators"": 300, ""max_depth"": 6, ""learning_rate"": 0.03, ""colsample_bytree"": 0.9}"
+LightGBM,0.704,5427.0,0.819,"{""subsample_freq"": 1, ""subsample"": 1.0, ""num_leaves"": 8, ""n_estimators"": 150, ""learning_rate"": 0.03, ""colsample_bytree"": 0.9}"
