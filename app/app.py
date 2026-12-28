@@ -80,15 +80,15 @@ def predict_one(lat, lon, m2, imar, kaks, gab, hs=False, dist_shift=0.0, transpo
 COL = {"Low": "#2c7bb6", "Medium": "#e0a100", "High": "#d7191c"}
 LEGEND = ('<div class="legend"><span><i style="background:#2c7bb6"></i>Low (under 80)</span>'
           '<span><i style="background:#e0a100"></i>Medium (80–120)</span><span><i style="background:#d7191c"></i>High (over 120)</span></div>')
-TILES = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-ATTR = "© OpenStreetMap contributors © CARTO"
+TILES = "OpenStreetMap"
+ATTR = None
 
 if page == "Predict":
     header(page)
     ui.section("Describe the parcel", 1)
     m2, imar, kaks, gab, hs = parcel_inputs("a")
     ui.section("Click the map to value a location", 2)
-    mp = folium.Map([41.10, 28.20], zoom_start=10, tiles=TILES, attr=ATTR)
+    mp = folium.Map([41.10, 28.20], zoom_start=10, tiles=TILES)
     for _, r in data.iterrows():
         folium.CircleMarker([r.lat, r.lon], radius=4, color=COL[r.value_class], fill=True, fill_opacity=.8, weight=1,
             popup=f"{r.unit_tl_m2:,.0f} TL/m² · {r.m2:.0f} m² · {r.imar_durumu}").add_to(mp)
@@ -170,7 +170,7 @@ elif page == "Scenarios":
 
 elif page == "Price index":
     header(page)
-    meta = json.load(open(HERE / "overlay_meta.json")); mp = folium.Map([41.15, 28.2], zoom_start=10, tiles=TILES, attr=ATTR)
+    meta = json.load(open(HERE / "overlay_meta.json")); mp = folium.Map([41.15, 28.2], zoom_start=10, tiles=TILES)
     folium.raster_layers.ImageOverlay(str(HERE / "price_index_overlay.png"), bounds=meta["bounds"], opacity=0.72).add_to(mp)
     st_folium(mp, height=560, width=None, returned_objects=[])
     st.markdown(LEGEND, unsafe_allow_html=True)
